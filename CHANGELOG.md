@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.3.9 — 2026-12-14
+
+- Relicensed first-party code to GNU GPL version 3 or later (`GPL-3.0-or-later`)
+- Ship the full GPL-3.0 license text in the repository, package ZIP, and every inner extension ZIP
+- GitHub repository rename: update server / changelog / info URLs now use `devartgr/devart-articletools`
+- Installer retargets the Article Tools update site to the new URL and removes orphan legacy rows
+- Dashboard: GitHub, JED and Demo hub cards plus project support note
+
 ## Template 1.1.0 — 2026-08-04
 
 - Restored generic documentation placeholders for new product bootstrap.

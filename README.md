@@ -1,11 +1,11 @@
-# DevArt Article Tools for Joomla
+# DevArt Article Tools
 
 Joomla 6 article suite for module positions inside articles, intro styling, editorial utilities, and administrator workflows — without template overrides.
 
 ![Joomla](https://img.shields.io/badge/Joomla-6.x-blue)
 ![PHP](https://img.shields.io/badge/PHP-8.3%2B-green)
-![Release](https://img.shields.io/badge/Version-2.3.8-orange)
-![License](https://img.shields.io/badge/License-GPLv3-red)
+![Release](https://img.shields.io/badge/Version-2.3.9-orange)
+![License](https://img.shields.io/badge/License-GPL--3.0--or--later-red)
 
 ---
 
@@ -19,11 +19,18 @@ Designed for reliability, performance, Joomla-native architecture, and safe coex
 
 ---
 
-## Version 2.3.8
+## Version 2.3.9
 
-DevArt Article Tools **2.3.8** is the current **public** release.
+DevArt Article Tools **2.3.9** is the current **public** release.
 
-### Highlights in 2.3.8
+### Highlights in 2.3.9
+
+- First-party code licensed under GNU GPL version 3 or later (`GPL-3.0-or-later`); full license text in the package and every inner ZIP
+- GitHub repository rename: update server / changelog / info URLs use `devartgr/devart-articletools`
+- Installer retargets the Article Tools update site to the new URL and removes orphan legacy rows
+- Dashboard: GitHub, JED and Demo hub cards plus project support note
+
+### From 2.3.8
 
 **Listings**
 - Cards layout: choose **1 or 2 columns** (Options, menu, native DevArt Fast Listing tab)
@@ -201,27 +208,25 @@ Package ID: `pkg_devartarticletools`
 
 ## Installation
 
-Download the latest release:
+Package: `pkg_devartarticletools_v2.3.9.zip`
 
-[`pkg_devartarticletools_v2.3.8.zip`](https://github.com/devartgr/joomla-devart-articletools/releases/download/v2.3.8/pkg_devartarticletools_v2.3.8.zip)
+SHA-256: `eef9872e69cd6d1d2e9c869a563c5fba9d01b3279640319a4a981f7ae80982b5`
 
-SHA-256: `1a87fd3de029830e7277337ae2dcbf00ca3e7d0c4388451aa0f21718f51bd812`
-
-Install via **System → Install → Extensions**.
+Install via **System → Install → Extensions** or Joomla Update.
 
 Do **not** install the old standalone `plg_content_devartarticletools_v*.zip` on new sites.
 
 ### Upgrade from 2.3.x
 
-Install **`pkg_devartarticletools_v2.3.8.zip`** over the previous suite package (or Joomla Update).
+Install **`pkg_devartarticletools_v2.3.9.zip`** over the previous suite package (or Joomla Update).
 
 ### Upgrade from 2.2.x
 
-Install **`pkg_devartarticletools_v2.3.8.zip`** over 2.2.x (or update stepwise via Joomla Update).
+Install **`pkg_devartarticletools_v2.3.9.zip`** over 2.2.x (or update stepwise via Joomla Update).
 
 ### Upgrade from 2.1.x
 
-Install **`pkg_devartarticletools_v2.3.8.zip`** over 2.1.x (or update stepwise via Joomla Update).
+Install **`pkg_devartarticletools_v2.3.9.zip`** over 2.1.x (or update stepwise via Joomla Update).
 
 ### Upgrade from plugin 1.0.3
 
@@ -239,7 +244,7 @@ If legacy DevArt Article Photo, Social Cards, or Backend Tools are still install
 
 Updates are **package-only** after the first suite install. The package manifest owns the Joomla update server:
 
-`https://raw.githubusercontent.com/devartgr/joomla-devart-articletools/main/update.xml`
+`https://raw.githubusercontent.com/devartgr/devart-articletools/main/update.xml`
 
 Sites still on plugin-only **1.0.3** may discover the suite package through the legacy content-plugin update channel; the offered download is the same suite package ZIP.
 
@@ -307,12 +312,12 @@ Repository validation does not replace Joomla runtime QA.
 
 ---
 
-## Integrity (2.3.8)
+## Integrity (2.3.9)
 
 | | |
 |---|---|
-| **File** | `pkg_devartarticletools_v2.3.8.zip` |
-| **SHA-256** | `1a87fd3de029830e7277337ae2dcbf00ca3e7d0c4388451aa0f21718f51bd812` |
+| **File** | `pkg_devartarticletools_v2.3.9.zip` |
+| **SHA-256** | `eef9872e69cd6d1d2e9c869a563c5fba9d01b3279640319a4a981f7ae80982b5` |
 
 ---
 
@@ -323,7 +328,7 @@ https://devart.gr
 
 GitHub repository:
 
-https://github.com/devartgr/joomla-devart-articletools
+https://github.com/devartgr/devart-articletools
 
 ---
 
@@ -342,3 +347,6 @@ DevArt shall not be held liable for any damages, data loss, downtime, security i
 Users are responsible for testing in their own environment and maintaining proper backups before installation or upgrades.
 
 Always test on a staging environment before using in production.
+
+> DevArt is not affiliated with or endorsed by the Joomla! Project or Open Source Matters, Inc.
+> Joomla! is a registered trademark of Open Source Matters, Inc.

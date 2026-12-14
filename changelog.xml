@@ -1,5 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <changelogs>
+    <changelog>
+        <element>pkg_devartarticletools</element>
+        <type>package</type>
+        <version>2.3.9</version>
+        <change>
+            <item>First-party code licensed under GNU GPL version 3 or later (GPL-3.0-or-later)</item>
+            <item>Full GPL-3.0 license text shipped in the package ZIP and every inner extension ZIP</item>
+            <item>GitHub repository rename: update server, changelog and info URLs use devartgr/devart-articletools</item>
+            <item>Installer retargets the Article Tools update site to the new URL and removes orphan legacy rows</item>
+            <item>Dashboard GitHub, JED and Demo hub cards with project support note</item>
+        </change>
+        <note>
+            <item>Requires Joomla 6.0+ and PHP 8.3+</item>
+            <item>Install or update using the full pkg_devartarticletools package only</item>
+        </note>
+    </changelog>
+
 
 
     <changelog>
