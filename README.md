@@ -4,7 +4,7 @@ Joomla 6 article suite for module positions inside articles, intro styling, edit
 
 ![Joomla](https://img.shields.io/badge/Joomla-6.x-blue)
 ![PHP](https://img.shields.io/badge/PHP-8.3%2B-green)
-![Release](https://img.shields.io/badge/Version-2.3.9-orange)
+![Release](https://img.shields.io/badge/Version-2.3.10-orange)
 ![License](https://img.shields.io/badge/License-GPL--3.0--or--later-red)
 
 ---
@@ -19,11 +19,21 @@ Designed for reliability, performance, Joomla-native architecture, and safe coex
 
 ---
 
-## Version 2.3.9
+## Version 2.3.10
 
-DevArt Article Tools **2.3.9** is the current **public** release.
+DevArt Article Tools **2.3.10** is the current **public** release.
 
-### Highlights in 2.3.9
+### Highlights in 2.3.10
+
+- Fresh install enables required content / Social Share / Schema / Listings plugins (Open Graph stays off); updates never re-enable plugins the admin disabled
+- Dashboard warning when required plugins are disabled; Options and Schema hub cards; Listings hub icon refresh
+- Listings and Authors: array query params no longer cause HTTP 500; guest view-cache fails closed for array params
+- Schema rules: delete from list and edit form (token + ACL)
+- Authors guest cache cleared on profile/group changes; listings menu save no longer purges site-wide page cache
+- Social Cards `Cache-Control: no-store`; Photo preview CSRF token; listings uninstall index drop without shell dependency
+- VisibleArticleLoader ancestor ACL via nested-set path; Native Listings router uses `Factory::getContainer()`
+
+### From 2.3.9
 
 - First-party code licensed under GNU GPL version 3 or later (`GPL-3.0-or-later`); full license text in the package and every inner ZIP
 - GitHub repository rename: update server / changelog / info URLs use `devartgr/devart-articletools`
@@ -208,9 +218,9 @@ Package ID: `pkg_devartarticletools`
 
 ## Installation
 
-Package: `pkg_devartarticletools_v2.3.9.zip`
+Package: `pkg_devartarticletools_v2.3.10.zip`
 
-SHA-256: `eef9872e69cd6d1d2e9c869a563c5fba9d01b3279640319a4a981f7ae80982b5`
+SHA-256: `edd7d8b6491bf15c51e75ab93fbf6de41d449ccf01e42ce20f6296729a1c3ce4`
 
 Install via **System → Install → Extensions** or Joomla Update.
 
@@ -218,15 +228,15 @@ Do **not** install the old standalone `plg_content_devartarticletools_v*.zip` on
 
 ### Upgrade from 2.3.x
 
-Install **`pkg_devartarticletools_v2.3.9.zip`** over the previous suite package (or Joomla Update).
+Install **`pkg_devartarticletools_v2.3.10.zip`** over the previous suite package (or Joomla Update).
 
 ### Upgrade from 2.2.x
 
-Install **`pkg_devartarticletools_v2.3.9.zip`** over 2.2.x (or update stepwise via Joomla Update).
+Install **`pkg_devartarticletools_v2.3.10.zip`** over 2.2.x (or update stepwise via Joomla Update).
 
 ### Upgrade from 2.1.x
 
-Install **`pkg_devartarticletools_v2.3.9.zip`** over 2.1.x (or update stepwise via Joomla Update).
+Install **`pkg_devartarticletools_v2.3.10.zip`** over 2.1.x (or update stepwise via Joomla Update).
 
 ### Upgrade from plugin 1.0.3
 
@@ -312,12 +322,12 @@ Repository validation does not replace Joomla runtime QA.
 
 ---
 
-## Integrity (2.3.9)
+## Integrity (2.3.10)
 
 | | |
 |---|---|
-| **File** | `pkg_devartarticletools_v2.3.9.zip` |
-| **SHA-256** | `eef9872e69cd6d1d2e9c869a563c5fba9d01b3279640319a4a981f7ae80982b5` |
+| **File** | `pkg_devartarticletools_v2.3.10.zip` |
+| **SHA-256** | `edd7d8b6491bf15c51e75ab93fbf6de41d449ccf01e42ce20f6296729a1c3ce4` |
 
 ---
 

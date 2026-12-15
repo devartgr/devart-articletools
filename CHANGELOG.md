@@ -1,5 +1,33 @@
 # Changelog
 
+## 2.3.10 — 2026-12-15
+
+### Fixed
+
+- Fresh install enables required content / Social Share / Schema / Listings plugins (Open Graph stays off); updates never re-enable plugins the admin disabled
+- Dashboard warning when required plugins are disabled
+- Listings and Authors: array query params no longer cause HTTP 500; array params fail closed for guest view-cache
+- Schema rules: delete from list and edit form (token + `core.delete`); uses `Factory::getContainer()`; edit-form toolbar uses `listCheck(false)` on `item-form`
+- Authors guest view cache cleared on profile/group save, delete and publish
+- Listings menu save no longer purges site-wide page cache; lost-flag registry UPDATE only when Itemids change
+- Authors/Groups: denied delete shows a message and redirects
+- Social Cards generate/preview send `Cache-Control: no-store`; Photo preview requires CSRF token
+- Listings uninstall drops `idx_devart_cat_state_created_id` without depending on the shell component
+- VisibleArticleLoader rejects articles whose ancestor category is unpublished or ACL-restricted via nested-set path
+- Native Listings router variable sync uses `Factory::getContainer()` (was protected `$app->getContainer()`)
+
+### Changed
+
+- Dashboard: Listings hub icon; Options and Schema hub cards
+- Docs: architecture and current-state match the 2.3.x suite composition
+- Manifest `creationDate` set to 2026-12-15
+
+### Note
+
+- Requires Joomla 6.0+ and PHP 8.3+
+- Install using the full `pkg_devartarticletools` package only
+- SHA-256: `edd7d8b6491bf15c51e75ab93fbf6de41d449ccf01e42ce20f6296729a1c3ce4`
+
 ## 2.3.9 — 2026-12-14
 
 - Relicensed first-party code to GNU GPL version 3 or later (`GPL-3.0-or-later`)

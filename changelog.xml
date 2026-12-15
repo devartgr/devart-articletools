@@ -3,6 +3,39 @@
     <changelog>
         <element>pkg_devartarticletools</element>
         <type>package</type>
+        <version>2.3.10</version>
+        <fix>
+            <item>Fresh install enables required content/Social Share/Schema/Listings plugins (Open Graph stays off); updates never re-enable plugins the admin disabled</item>
+            <item>Dashboard warning when required plugins are disabled</item>
+            <item>Listings and Authors: array query params (e.g. limitstart[]) no longer cause HTTP 500</item>
+            <item>Schema rules: delete from list and edit form with token and core.delete</item>
+            <item>Authors guest view cache cleared on profile/group save, delete and publish</item>
+            <item>Listings menu save no longer purges the site-wide page cache; lost-flag registry UPDATE only when Itemids change</item>
+            <item>Authors/Groups: denied delete shows a message and redirects</item>
+            <item>Social Cards generate/preview send Cache-Control: no-store; Photo preview requires CSRF token</item>
+            <item>Listings uninstall drops idx_devart_cat_state_created_id without depending on the shell component</item>
+            <item>VisibleArticleLoader rejects articles whose ancestor category is unpublished or ACL-restricted</item>
+            <item>Docs: architecture and current-state match the 2.3.x suite composition</item>
+            <item>Dashboard: Listings hub icon styling and icon glyph</item>
+            <item>Dashboard: Options and Schema hub cards next to Article Settings</item>
+            <item>Manifest creationDate set to 2026-12-15</item>
+            <item>Schema rule delete from form and list uses Factory::getContainer (no FormController parent::delete)</item>
+            <item>Native Listings router vars sync uses Factory::getContainer</item>
+            <item>Guest view cache fails closed for array query params (limitstart[] / after[])</item>
+            <item>Authors profile_id scalarized before typed helpers</item>
+            <item>VisibleArticleLoader ancestor ACL uses nested-set path query (not full category tree)</item>
+            <item>Schema edit form delete toolbar uses ConfirmButton with listCheck(false) on item-form</item>
+        </fix>
+        <note>
+            <item>Requires Joomla 6.0+ and PHP 8.3+</item>
+            <item>Install pkg_devartarticletools_v2.3.10.zip over 2.3.9 (or any 2.3.x / 2.2.x)</item>
+            <item>SHA-256: edd7d8b6491bf15c51e75ab93fbf6de41d449ccf01e42ce20f6296729a1c3ce4</item>
+        </note>
+    </changelog>
+
+    <changelog>
+        <element>pkg_devartarticletools</element>
+        <type>package</type>
         <version>2.3.9</version>
         <change>
             <item>First-party code licensed under GNU GPL version 3 or later (GPL-3.0-or-later)</item>
@@ -16,8 +49,6 @@
             <item>Install or update using the full pkg_devartarticletools package only</item>
         </note>
     </changelog>
-
-
 
     <changelog>
         <element>pkg_devartarticletools</element>
