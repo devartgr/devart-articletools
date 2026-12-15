@@ -3,6 +3,20 @@
     <changelog>
         <element>pkg_devartarticletools</element>
         <type>package</type>
+        <version>2.3.11</version>
+        <fix>
+            <item>Listings/Authors: read after/before/limitstart with RAW input filter so ISO keyset cursors keep colons (fixes Next → 404)</item>
+        </fix>
+        <note>
+            <item>Requires Joomla 6.0+ and PHP 8.3+</item>
+            <item>Install pkg_devartarticletools_v2.3.11.zip over 2.3.10 (or any 2.3.x / 2.2.x)</item>
+            <item>SHA-256: 68433cdb0ff9c5805a7497720063d50176a755f862eac48315f91c04a04813ec</item>
+        </note>
+    </changelog>
+
+    <changelog>
+        <element>pkg_devartarticletools</element>
+        <type>package</type>
         <version>2.3.10</version>
         <fix>
             <item>Fresh install enables required content/Social Share/Schema/Listings plugins (Open Graph stays off); updates never re-enable plugins the admin disabled</item>

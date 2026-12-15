@@ -4,7 +4,7 @@ Joomla 6 article suite for module positions inside articles, intro styling, edit
 
 ![Joomla](https://img.shields.io/badge/Joomla-6.x-blue)
 ![PHP](https://img.shields.io/badge/PHP-8.3%2B-green)
-![Release](https://img.shields.io/badge/Version-2.3.10-orange)
+![Release](https://img.shields.io/badge/Version-2.3.11-orange)
 ![License](https://img.shields.io/badge/License-GPL--3.0--or--later-red)
 
 ---
@@ -19,11 +19,15 @@ Designed for reliability, performance, Joomla-native architecture, and safe coex
 
 ---
 
-## Version 2.3.10
+## Version 2.3.11
 
-DevArt Article Tools **2.3.10** is the current **public** release.
+DevArt Article Tools **2.3.11** is the current **public** release.
 
-### Highlights in 2.3.10
+### Highlights in 2.3.11
+
+- Hotfix: Listings/Authors read `after` / `before` / `limitstart` with RAW input so ISO keyset cursors keep colons (fixes Next → 404 from Joomla `cmd` filter)
+
+### From 2.3.10
 
 - Fresh install enables required content / Social Share / Schema / Listings plugins (Open Graph stays off); updates never re-enable plugins the admin disabled
 - Dashboard warning when required plugins are disabled; Options and Schema hub cards; Listings hub icon refresh
@@ -218,9 +222,9 @@ Package ID: `pkg_devartarticletools`
 
 ## Installation
 
-Package: `pkg_devartarticletools_v2.3.10.zip`
+Package: `pkg_devartarticletools_v2.3.11.zip`
 
-SHA-256: `edd7d8b6491bf15c51e75ab93fbf6de41d449ccf01e42ce20f6296729a1c3ce4`
+SHA-256: `68433cdb0ff9c5805a7497720063d50176a755f862eac48315f91c04a04813ec`
 
 Install via **System → Install → Extensions** or Joomla Update.
 
@@ -228,15 +232,15 @@ Do **not** install the old standalone `plg_content_devartarticletools_v*.zip` on
 
 ### Upgrade from 2.3.x
 
-Install **`pkg_devartarticletools_v2.3.10.zip`** over the previous suite package (or Joomla Update).
+Install **`pkg_devartarticletools_v2.3.11.zip`** over the previous suite package (or Joomla Update).
 
 ### Upgrade from 2.2.x
 
-Install **`pkg_devartarticletools_v2.3.10.zip`** over 2.2.x (or update stepwise via Joomla Update).
+Install **`pkg_devartarticletools_v2.3.11.zip`** over 2.2.x (or update stepwise via Joomla Update).
 
 ### Upgrade from 2.1.x
 
-Install **`pkg_devartarticletools_v2.3.10.zip`** over 2.1.x (or update stepwise via Joomla Update).
+Install **`pkg_devartarticletools_v2.3.11.zip`** over 2.1.x (or update stepwise via Joomla Update).
 
 ### Upgrade from plugin 1.0.3
 
@@ -322,12 +326,12 @@ Repository validation does not replace Joomla runtime QA.
 
 ---
 
-## Integrity (2.3.10)
+## Integrity (2.3.11)
 
 | | |
 |---|---|
-| **File** | `pkg_devartarticletools_v2.3.10.zip` |
-| **SHA-256** | `edd7d8b6491bf15c51e75ab93fbf6de41d449ccf01e42ce20f6296729a1c3ce4` |
+| **File** | `pkg_devartarticletools_v2.3.11.zip` |
+| **SHA-256** | `68433cdb0ff9c5805a7497720063d50176a755f862eac48315f91c04a04813ec` |
 
 ---
 

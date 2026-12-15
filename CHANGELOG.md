@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.3.11 — 2026-12-15
+
+### Fixed
+
+- Listings/Authors: read `after`/`before`/`limitstart` with RAW input filter so ISO keyset cursors keep colons (fixes Next → 404 from Joomla `cmd` filter)
+
+### Note
+
+- Requires Joomla 6.0+ and PHP 8.3+
+- Install using the full `pkg_devartarticletools` package only
+- SHA-256: `68433cdb0ff9c5805a7497720063d50176a755f862eac48315f91c04a04813ec`
+
 ## 2.3.10 — 2026-12-15
 
 ### Fixed
