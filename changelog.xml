@@ -3,6 +3,21 @@
     <changelog>
         <element>pkg_devartarticletools</element>
         <type>package</type>
+        <version>2.4.1</version>
+        <fix>
+            <item>Search and Listings menu item types use distinct group names, so Listings types stay visible when creating a menu item</item>
+        </fix>
+        <note>
+            <item>Requires Joomla 6.0+ or Joomla 7.0+ and PHP 8.3+</item>
+            <item>Install pkg_devartarticletools_v2.4.1.zip over 2.4.0 or any later 2.3.x / 2.2.x package</item>
+            <item>Existing Search and Listings menu items keep working; this fix restores the missing Listings types when creating a new menu item</item>
+            <item>SHA-256: 8561fc8da45a916c7fe6b07d637d31ecbe64db9864631ee7c18dfd2c4ed48299</item>
+        </note>
+    </changelog>
+
+    <changelog>
+        <element>pkg_devartarticletools</element>
+        <type>package</type>
         <version>2.4.0</version>
         <addition>
             <item>Article Search child component and site module</item>

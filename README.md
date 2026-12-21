@@ -4,7 +4,7 @@ Joomla 6 and Joomla 7 article suite for module positions inside articles, intro 
 
 ![Joomla](https://img.shields.io/badge/Joomla-6.x%20%7C%207.x-blue)
 ![PHP](https://img.shields.io/badge/PHP-8.3%2B-green)
-![Release](https://img.shields.io/badge/Version-2.4.0-orange)
+![Release](https://img.shields.io/badge/Version-2.4.1-orange)
 ![License](https://img.shields.io/badge/License-GPL--3.0--or--later-red)
 
 ---
@@ -21,9 +21,18 @@ Authoritative Cypress / `qa:component` coverage is Joomla 6. Joomla 7 harness co
 
 ---
 
+## Version 2.4.1
+
+DevArt Article Tools **2.4.1** is the current release.
+
+### Fixed in 2.4.1
+
+- Search and Listings menu item types no longer share the same Joomla menu group name. After 2.4.0, the Menu Item Type list showed only Search under DevArt Article Tools and hid the Listings types. Search now appears as **DevArt Article Search**. Category, Multi-category, Tag and Multi-tag listing stay under **DevArt Article Tools**.
+- Existing Search and Listings menu items keep working. This fix restores the missing Listings types when creating a new menu item.
+
 ## Version 2.4.0
 
-DevArt Article Tools **2.4.0** is the current **public** release.
+DevArt Article Tools **2.4.0** added Article Search and the suite work since 2.3.11.
 
 ### Highlights in 2.4.0
 
@@ -263,9 +272,9 @@ Package ID: `pkg_devartarticletools`
 
 ## Installation
 
-Package: `pkg_devartarticletools_v2.4.0.zip`
+Package: `pkg_devartarticletools_v2.4.1.zip`
 
-SHA-256: `1ae0a4826d2d12bfe7de8178cb38f57b1ef174e0b0538c553a40f96e8acf6215`
+SHA-256: `8561fc8da45a916c7fe6b07d637d31ecbe64db9864631ee7c18dfd2c4ed48299`
 
 Install via **System → Install → Extensions** or Joomla Update.
 
@@ -276,22 +285,22 @@ Back up the site before upgrading. Update from 2.3.11 creates `#__devartarticlet
 ### Search setup
 
 1. Open **Components → DevArt Article Tools → Search**.
-2. Create a menu item **DevArt Article Tools Search → Search**.
+2. Create a menu item **DevArt Article Search → Search**.
 3. Optionally publish **DevArt Article Search** as a site module.
 4. In Search Options choose Local or Google, searchable fields, and protection.
 5. On a large content table, create FULLTEXT indexes from the SQL shown in Search rather than from the browser.
 
 ### Upgrade from 2.3.x
 
-Install **`pkg_devartarticletools_v2.4.0.zip`** over the previous suite package (or Joomla Update).
+Install **`pkg_devartarticletools_v2.4.1.zip`** over the previous suite package (or Joomla Update).
 
 ### Upgrade from 2.2.x
 
-Install **`pkg_devartarticletools_v2.4.0.zip`** over 2.2.x (or update stepwise via Joomla Update).
+Install **`pkg_devartarticletools_v2.4.1.zip`** over 2.2.x (or update stepwise via Joomla Update).
 
 ### Upgrade from 2.1.x
 
-Install **`pkg_devartarticletools_v2.4.0.zip`** over 2.1.x (or update stepwise via Joomla Update).
+Install **`pkg_devartarticletools_v2.4.1.zip`** over 2.1.x (or update stepwise via Joomla Update).
 
 ### Upgrade from plugin 1.0.3
 
@@ -377,12 +386,12 @@ Repository validation does not replace Joomla runtime QA.
 
 ---
 
-## Integrity (2.4.0)
+## Integrity (2.4.1)
 
 | | |
 |---|---|
-| **File** | `pkg_devartarticletools_v2.4.0.zip` |
-| **SHA-256** | `1ae0a4826d2d12bfe7de8178cb38f57b1ef174e0b0538c553a40f96e8acf6215` |
+| **File** | `pkg_devartarticletools_v2.4.1.zip` |
+| **SHA-256** | `8561fc8da45a916c7fe6b07d637d31ecbe64db9864631ee7c18dfd2c4ed48299` |
 
 ---
 

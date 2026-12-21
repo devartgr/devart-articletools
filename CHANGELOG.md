@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.4.1 — 2026-12-21
+
+### Fixed
+
+- Search and Listings menu item types no longer share the same Joomla menu group name. After 2.4.0, the Menu Item Type list showed only Search under DevArt Article Tools and hid Category, Multi-category, Tag and Multi-tag listing. Search now appears as DevArt Article Search, and the Listings types remain under DevArt Article Tools.
+
+### Notes
+
+- Requires Joomla 6.0+ and PHP 8.3+
+- Install using the full `pkg_devartarticletools` package only
+- Upgrade from 2.4.0 by installing `pkg_devartarticletools_v2.4.1.zip` over it
+- Existing Search and Listings menu items keep working; this fix restores the missing Listings types when creating a new menu item
+- SHA-256: `8561fc8da45a916c7fe6b07d637d31ecbe64db9864631ee7c18dfd2c4ed48299`
+
 ## 2.4.0 — 2026-12-21
 
 First public release after 2.3.11. The main addition is Article Search. This package also includes a large amount of unpublished suite work from 2.3.12 through 2.3.69: access control, security, translations, Joomla 7 support, and fixes across the existing apps.
