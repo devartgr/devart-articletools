@@ -1,5 +1,71 @@
 # Changelog
 
+## 2.4.0 — 2026-12-21
+
+First public release after 2.3.11. The main addition is Article Search. This package also includes a large amount of unpublished suite work from 2.3.12 through 2.3.69: access control, security, translations, Joomla 7 support, and fixes across the existing apps.
+
+### Added
+
+- Article Search child component `com_devartarticletools_search` and site module `mod_devartarticletools_search`
+- Local search on the existing `#__content` table, plus Google mode that opens Google with a `site:` query
+- Search menu item and site module
+- Visitor match mode: exact phrase, all words or any word
+- Optional visitor limit to the latest articles; the site-wide latest-article limit stays off by default
+- Category exclusions, including child categories, through the Joomla fancy-select picker
+- ID lookup such as `id:7`, Clear, bounded pagination, and result cards
+- Local Search protection: Proof of Work, reCAPTCHA v2 or Cloudflare Turnstile, plus login, length, token, honeypot, hourly IP quota and pagination limits
+- Search quota table `#__devartarticletools_search_quota`, created on install and on update from 2.3.11
+- Search statistics table `#__devartarticletools_search_stats`, created on install and on update
+- Search dashboard top 10 local search terms, stored without visitor IP addresses
+- Search statistics keep at most 500 terms and drop terms older than 90 days
+- Optional FULLTEXT indexes on the existing content table; indexes are never created during install
+- Administrator Tools hub for Schema, Listings and Search
+- Search language strings, and remaining suite translations, for all packaged locales
+
+### Changed
+
+- Publisher and other admin groups can be granted only selected child apps, without Super User and without suite Settings
+- Dashboard hubs appear only when the user has Access Administration on the matching child component
+- Article Photo temporary files stay outside the public path; jobs are isolated per form and limited per administrator session
+- Recent Articles permanent delete no longer quarantines or deletes article image files
+- Recent Articles and Authors optional `#__content` indexes are created from the admin screen, not during package install
+- Authors article and category links use native Joomla content SEF routes
+- Schema JSON-LD emits default `datePublished` and `dateModified`
+- Joomla target platform covers Joomla 6 and Joomla 7
+- Search result pages redirect to a unique `datr` URL and send `no-store` cache headers
+- Behind Cloudflare or another reverse proxy, Behind Load Balancer must be on so each visitor keeps a separate search limit
+- One Search request shares a 15-second deadline; a timeout does not return partial results
+- Each FULLTEXT field is searched in its own query so separate indexes stay usable
+- On a large content table, FULLTEXT create in the browser runs only when the estimate is known and at most 10000 rows; otherwise Search shows the SQL
+- A public Search query runs only after its quota hit is stored; a missing table, failed read or failed write blocks public Search
+- Administrator error messages no longer expose raw exception text
+- Remaining administrator and frontend strings are translated for the suite locales; product names and technical terms stay in English
+
+### Fixed
+
+- Listings native URLs stay on the native menu when SEF rebuilds a tainted or multilingual request
+- Authors, Listings and VisibleArticleLoader keep current-language and All articles and hide other languages
+- Authors dedicated menu lookup matches the exact profile, so profile 1 no longer uses the menu of profile 10
+- Article picker and ItemSelect honour content edit rights and frontend article visibility
+- Recent Articles Access Administration opens Recent without requiring Content administration
+- Open Graph HTML scanning ignores fake markup in attributes, scripts and stray `<` text
+- Social Cards preview keeps only the latest in-flight response
+- Search hides articles whose category or ancestor is unpublished or ACL-restricted
+- Search rejects shortcodes such as `{source}` and omits shortcode text from excerpts
+- Search language filters follow Joomla Multilanguage, including category language
+- The Tools hub Search card shows its icon
+
+### Notes
+
+- Requires Joomla 6.0+ or Joomla 7.0+ and PHP 8.3+
+- Install using the full `pkg_devartarticletools` package only
+- Upgrade from the public 2.3.11 package by installing `pkg_devartarticletools_v2.4.0.zip` over it
+- The Search quota table and the Search statistics table are created during that update; back up the site before upgrading
+- FULLTEXT indexes are optional. On a large content table, create them manually from the SQL shown in Search
+- InnoDB FULLTEXT does not match tokens shorter than the server minimum word length. Default InnoDB FULLTEXT does not support Chinese or Japanese without the ngram parser; use Google mode or an ngram index for those languages
+- Authoritative Cypress coverage is Joomla 6. Joomla 7 coverage is login and smoke
+- SHA-256: `1ae0a4826d2d12bfe7de8178cb38f57b1ef174e0b0538c553a40f96e8acf6215`
+
 ## 2.3.11 — 2026-12-15
 
 ### Fixed

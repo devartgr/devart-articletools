@@ -1,27 +1,65 @@
 # DevArt Article Tools
 
-Joomla 6 article suite for module positions inside articles, intro styling, editorial utilities, and administrator workflows — without template overrides.
+Joomla 6 and Joomla 7 article suite for module positions inside articles, intro styling, editorial utilities, article search, and administrator workflows — without template overrides.
 
-![Joomla](https://img.shields.io/badge/Joomla-6.x-blue)
+![Joomla](https://img.shields.io/badge/Joomla-6.x%20%7C%207.x-blue)
 ![PHP](https://img.shields.io/badge/PHP-8.3%2B-green)
-![Release](https://img.shields.io/badge/Version-2.3.11-orange)
+![Release](https://img.shields.io/badge/Version-2.4.0-orange)
 ![License](https://img.shields.io/badge/License-GPL--3.0--or--later-red)
 
 ---
 
 ## Overview
 
-DevArt Article Tools is a production **package** for Joomla 6 editorial websites: news portals, magazines, publishers, and high-traffic content sites.
+DevArt Article Tools is a production **package** for Joomla 6 and Joomla 7 editorial websites: news portals, magazines, publishers, and high-traffic content sites.
 
-The suite ships one shell component, seven child components (including Listings), five plugins, and one administrator module. Positions and Intro still run through the familiar content plugin (`plg_content_devartarticletools`).
+The suite ships one shell component, eight child components (including Listings and Search), five plugins, one administrator module and one site Search module. Positions and Intro still run through the familiar content plugin (`plg_content_devartarticletools`).
 
 Designed for reliability, performance, Joomla-native architecture, and safe coexistence with legacy DevArt products.
 
+Authoritative Cypress / `qa:component` coverage is Joomla 6. Joomla 7 harness coverage is login and smoke.
+
 ---
 
-## Version 2.3.11
+## Version 2.4.0
 
-DevArt Article Tools **2.3.11** is the current **public** release.
+DevArt Article Tools **2.4.0** is the current **public** release.
+
+### Highlights in 2.4.0
+
+**Article Search**
+- New child component `com_devartarticletools_search` and site module `mod_devartarticletools_search`
+- Local search on the existing content table, or Google mode with a `site:` query
+- Menu item and site module; exact phrase, all words or any word; Clear; `id:` lookup; result cards
+- Optional latest-article limit, off by default; excluded categories include child categories
+- Proof of Work, reCAPTCHA v2 or Cloudflare Turnstile, plus login, length, honeypot and hourly IP quota
+- New tables `#__devartarticletools_search_quota` and `#__devartarticletools_search_stats` are created on install and on update from 2.3.11
+- Search dashboard shows the top 10 local search terms, without visitor IP addresses
+- Search statistics keep at most 500 terms and drop terms older than 90 days
+- Public Search stays fail-closed if the quota table is missing or a hit cannot be stored
+- Optional FULLTEXT indexes; large tables show SQL instead of creating indexes in the browser
+- Search result pages use a unique `datr` URL and `no-store` cache headers
+- Behind Cloudflare or another reverse proxy, enable **Behind Load Balancer** so each visitor keeps a separate search limit
+- One Search request shares a 15-second deadline
+- Short tokens below the FULLTEXT minimum word length are not used for unbounded large-table LIKE scans
+- Default InnoDB FULLTEXT does not support Chinese or Japanese without the ngram parser; use Google mode or an ngram index for those languages
+- Search administrator and frontend strings are translated for the suite locales
+- Remaining suite strings that were still English are translated for all packaged locales
+- Product names and technical terms stay in English
+
+**Also since 2.3.11**
+- Publisher ACL grants for selected child apps without Super User
+- Article Photo temporary files outside the public path
+- Authors native SEF routes and language filters
+- Schema default article dates
+- Open Graph HTML scanning fixes
+- Listings native-menu SEF fixes
+- Recent Articles no longer deletes unused image files
+- Joomla 6 and Joomla 7 target platform
+
+### From 2.3.11
+
+DevArt Article Tools **2.3.11** was the previous public release.
 
 ### Highlights in 2.3.11
 
@@ -191,9 +229,10 @@ Full item list: package `changelog.xml` version `2.3.0`.
 
 ## Requirements
 
-- Joomla **6.0+**
+- Joomla **6.0+** or **7.0+**
 - PHP **8.3+**
 - MariaDB / MySQL
+- Authoritative Cypress coverage is Joomla 6; Joomla 7 coverage is login and smoke
 
 ---
 
@@ -211,36 +250,48 @@ Package ID: `pkg_devartarticletools`
 | `com_devartarticletools_authors` | Component | Authors |
 | `com_devartarticletools_schema` | Component | Schema rules and defaults |
 | `com_devartarticletools_listings` | Component | Fast category / multi-category / tag listings |
+| `com_devartarticletools_search` | Component | Article Search |
 | `plg_content_devartarticletools` | Content plugin | Positions / Intro runtime |
 | `plg_content_devartarticletools_socialshare` | Content plugin | Social Share buttons |
 | `plg_system_devartarticletools` | System plugin | Article JSON-LD schema |
 | `plg_system_devartarticletools_opengraph` | System plugin | Open Graph metadata |
 | `plg_system_devartarticletools_listings` | System plugin | Native-menu → Listings HTML swap |
 | `mod_devartarticletools_recent` | Administrator module | Recent Articles Control Panel widget |
+| `mod_devartarticletools_search` | Site module | Article Search box |
 
 ---
 
 ## Installation
 
-Package: `pkg_devartarticletools_v2.3.11.zip`
+Package: `pkg_devartarticletools_v2.4.0.zip`
 
-SHA-256: `68433cdb0ff9c5805a7497720063d50176a755f862eac48315f91c04a04813ec`
+SHA-256: `1ae0a4826d2d12bfe7de8178cb38f57b1ef174e0b0538c553a40f96e8acf6215`
 
 Install via **System → Install → Extensions** or Joomla Update.
 
 Do **not** install the old standalone `plg_content_devartarticletools_v*.zip` on new sites.
 
+Back up the site before upgrading. Update from 2.3.11 creates `#__devartarticletools_search_quota` and `#__devartarticletools_search_stats`.
+
+### Search setup
+
+1. Open **Components → DevArt Article Tools → Search**.
+2. Create a menu item **DevArt Article Tools Search → Search**.
+3. Optionally publish **DevArt Article Search** as a site module.
+4. In Search Options choose Local or Google, searchable fields, and protection.
+5. On a large content table, create FULLTEXT indexes from the SQL shown in Search rather than from the browser.
+
 ### Upgrade from 2.3.x
 
-Install **`pkg_devartarticletools_v2.3.11.zip`** over the previous suite package (or Joomla Update).
+Install **`pkg_devartarticletools_v2.4.0.zip`** over the previous suite package (or Joomla Update).
 
 ### Upgrade from 2.2.x
 
-Install **`pkg_devartarticletools_v2.3.11.zip`** over 2.2.x (or update stepwise via Joomla Update).
+Install **`pkg_devartarticletools_v2.4.0.zip`** over 2.2.x (or update stepwise via Joomla Update).
 
 ### Upgrade from 2.1.x
 
-Install **`pkg_devartarticletools_v2.3.11.zip`** over 2.1.x (or update stepwise via Joomla Update).
+Install **`pkg_devartarticletools_v2.4.0.zip`** over 2.1.x (or update stepwise via Joomla Update).
 
 ### Upgrade from plugin 1.0.3
 
@@ -326,12 +377,12 @@ Repository validation does not replace Joomla runtime QA.
 
 ---
 
-## Integrity (2.3.11)
+## Integrity (2.4.0)
 
 | | |
 |---|---|
-| **File** | `pkg_devartarticletools_v2.3.11.zip` |
-| **SHA-256** | `68433cdb0ff9c5805a7497720063d50176a755f862eac48315f91c04a04813ec` |
+| **File** | `pkg_devartarticletools_v2.4.0.zip` |
+| **SHA-256** | `1ae0a4826d2d12bfe7de8178cb38f57b1ef174e0b0538c553a40f96e8acf6215` |
 
 ---
 
